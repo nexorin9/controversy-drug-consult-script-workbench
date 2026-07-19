@@ -1,0 +1,70 @@
+# docker-compose.yml
+#
+# 一键起两服务：
+#   - backend（BFF + 静态 SPA，端口 3000 / 5173）
+#   - ollama（本地 LLM 侧车，默认端口 11434，volume 持久化模型）
+#
+# 使用：
+#   docker compose up --build           # 构建并启动
+#   docker compose exec ollama ollama pull qwen2.5:7b   # 首次拉模型
+#   浏览器打开 http://localhost:5173
+#
+# 数据持久化：
+#   - backend data volume（./data → /app/data）：SQLite + 审计
+#   - ollama volume（ollama-data）       ：模型权重
+#
+# 停服：docker compose down            （保留 volume）
+#       docker compose down -v          （同时清掉 ollama 模型）
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: controversy-drug-consult-script-workbench:local
+    container_name: cdcsw-backend
+    ports:
+      - "3000:3000"   # Fastify BFF（API + 文档 /docs）
+      - "5173:5173"   # Vite preview（SPA）
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      MODEL_NAME: ${MODEL_NAME:-qwen2.5:7b}
+      BFF_PORT: 3000
+      BFF_HOST: 0.0.0.0
+      BFF_CORS_ORIGIN: ${BFF_CORS_ORIGIN:-true}
+      BFF_API_KEY: ${BFF_API_KEY:-}
+      DB_PATH: /app/data/workbench.db
+      TTL_DAYS: ${TTL_DAYS:-180}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: cdcsw-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:11434/api/tags"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  ollama-data:
+    driver: local

@@ -1,0 +1,24 @@
+{
+  "drug_id": "lecanemab",
+  "version": 1,
+  "fda_label_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761269s001lbl.pdf",
+  "cms_ncd_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId=375",
+  "fda_status": "accelerated_approval",
+  "cms_status": "covered_with_conditions",
+  "payload": {
+    "drug_name": "Lecanemab (Leqembi)",
+    "indication": "用于符合标签条件的早期阿尔茨海默病人群；需由医生结合完整评估说明适用性。",
+    "mmse_required": { "min": 22, "max": 30 },
+    "mri_monitoring": { "frequency": "治疗前及按标签安排 MRI 监测", "interval_weeks": 4 },
+    "adverse_events": {
+      "aria_e": "标签列出的 ARIA-E 风险",
+      "aria_h": "标签列出的 ARIA-H 风险",
+      "other": ["输注相关反应", "头痛"]
+    },
+    "monthly_cost_usd_estimate": 26500,
+    "alternative_drug": "memantine",
+    "disclaimer": "本卡仅整理 FDA/CMS 公开信息，不构成诊断、治疗或报销承诺。"
+  },
+  "updated_at": "2025-01-15T00:00:00.000Z",
+  "ttl_days": 365
+}

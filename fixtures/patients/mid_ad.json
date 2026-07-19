@@ -1,0 +1,10 @@
+{
+  "id": "mid_ad",
+  "label": "中期认知障碍（自费、家属主导）",
+  "mmse_score": 14,
+  "family_decision": "family_decides",
+  "insurance_status": "self_pay",
+  "department": "neurology",
+  "patient_name": "<EXAMPLE_PATIENT>",
+  "medical_record_number": "<EXAMPLE_RECORD_ID>"
+}

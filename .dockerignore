@@ -1,0 +1,45 @@
+# 不打进 Docker 镜像的本地开发/构建产物
+node_modules
+dist
+build
+coverage
+.vite
+.cache
+.nyc_output
+
+# 运行时数据（用 volume 注入）
+data
+logs
+
+# 测试/E2E 产物
+test-results
+playwright-report
+*.log
+*.tmp
+
+# 编辑器 / 系统噪声
+.DS_Store
+.idea
+.vscode
+.git
+.gitignore
+.github
+.editorconfig
+
+# 文档/本地配置（README 已通过 COPY 进镜像）
+docs/VERIFICATION.md
+docs/news*
+docs/PLAN*.md
+
+# 环境与发布相关
+.env
+.env.local
+.env.*.local
+*.pem
+*.crt
+*.key
+
+# 编排/部署自身（避免递归）
+Dockerfile
+docker-compose.yml
+.dockerignore

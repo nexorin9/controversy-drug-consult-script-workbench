@@ -1,0 +1,10 @@
+{
+  "id": "family_decision_no",
+  "label": "早期认知障碍（本人决定、不由家属主导）",
+  "mmse_score": 26,
+  "family_decision": "patient_decides",
+  "insurance_status": "covered_with_conditions",
+  "department": "memory_clinic",
+  "patient_name": "<EXAMPLE_PATIENT>",
+  "medical_record_number": "<EXAMPLE_RECORD_ID>"
+}

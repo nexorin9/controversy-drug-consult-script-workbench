@@ -1,0 +1,64 @@
+# 环境变量与密钥
+.env
+.env.local
+.env.*.local
+
+# 依赖
+node_modules/
+
+# 运行时数据
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+logs/
+*.log
+*.tmp
+*.temp
+
+# 构建产物
+dist/
+build/
+coverage/
+.vite/
+.next/
+.nuxt/
+out/
+
+# Python（即使以 Node 为主，仍保留少量同步脚本可能用到 Python）
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 缓存
+.cache/
+.parcel-cache/
+.turbo/
+
+# 编辑器与 OS
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# 工具特定
+score.json
+.tmp/
+tmp/
+temp/
+
+# 测试产物（保留 tests/ 源码与 fixtures/）
+playwright-report/
+test-results/
+
+# Ollama / 模型本地缓存
+.ollama/
+models/
+
+# 备份
+*.bak
+*.orig

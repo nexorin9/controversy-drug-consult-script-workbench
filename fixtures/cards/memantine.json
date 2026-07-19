@@ -1,0 +1,24 @@
+{
+  "drug_id": "memantine",
+  "version": 1,
+  "fda_label_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/021487s022lbl.pdf",
+  "cms_ncd_url": "https://www.cms.gov/medicare-coverage-database/search-results?keyword=memantine",
+  "fda_status": "approved",
+  "cms_status": "covered_with_conditions",
+  "payload": {
+    "drug_name": "Memantine",
+    "indication": "用于符合 FDA 标签条件的中重度阿尔茨海默病患者；沟通时应说明标签范围。",
+    "mmse_required": { "min": 0, "max": 20 },
+    "mri_monitoring": { "frequency": "无本卡所述抗淀粉样蛋白治疗的 MRI 监测安排" },
+    "adverse_events": {
+      "aria_e": "不适用：本卡不描述抗淀粉样蛋白抗体治疗",
+      "aria_h": "不适用：本卡不描述抗淀粉样蛋白抗体治疗",
+      "other": ["头晕", "头痛"]
+    },
+    "monthly_cost_usd_estimate": 35,
+    "alternative_drug": "lecanemab",
+    "disclaimer": "本卡仅整理 FDA/CMS 公开信息，不构成诊断、治疗或报销承诺。"
+  },
+  "updated_at": "2025-01-15T00:00:00.000Z",
+  "ttl_days": 365
+}

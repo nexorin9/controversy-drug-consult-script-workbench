@@ -1,0 +1,24 @@
+{
+  "drug_id": "aducanumab",
+  "version": 1,
+  "fda_label_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761178s000lbl.pdf",
+  "cms_ncd_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId=375",
+  "fda_status": "withdrawn",
+  "cms_status": "not_covered",
+  "payload": {
+    "drug_name": "Aducanumab (Aduhelm)",
+    "indication": "历史公开标签中的阿尔茨海默病适应症信息；当前状态须以最新监管及院内政策核对。",
+    "mmse_required": { "min": 24, "max": 30 },
+    "mri_monitoring": { "frequency": "历史标签要求基线及治疗期间 MRI 监测", "interval_weeks": 4 },
+    "adverse_events": {
+      "aria_e": "标签列出的 ARIA-E 风险",
+      "aria_h": "标签列出的 ARIA-H 风险",
+      "other": ["头痛", "跌倒"]
+    },
+    "monthly_cost_usd_estimate": 0,
+    "alternative_drug": "memantine",
+    "disclaimer": "本卡为历史公开资料整理，不能替代当前 FDA、CMS 或院内政策核对。"
+  },
+  "updated_at": "2025-01-15T00:00:00.000Z",
+  "ttl_days": 180
+}

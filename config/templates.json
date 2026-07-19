@@ -1,0 +1,114 @@
+[
+  {
+    "step_id": "opening",
+    "order": 1,
+    "dept_variant": "neurology",
+    "template_text": "我们先核对 {{drug_name}} 的公开资料，再由您和医生确认需要讨论的重点。资料提醒：{{disclaimer}}",
+    "placeholders": [
+      { "key": "drug_name", "type": "drug_name", "fact_card_field": "payload.drug_name" },
+      { "key": "disclaimer", "type": "disclaimer", "fact_card_field": "payload.disclaimer" }
+    ],
+    "required_source_field": "payload.drug_name"
+  },
+  {
+    "step_id": "mechanism",
+    "order": 2,
+    "dept_variant": "neurology",
+    "template_text": "关于 {{drug_name}} 的资料范围，可先说明为：公开资料中记录的监测安排是 {{mri_freq}}。患者记录的 MMSE 分数为 {{mmse_score}}，这里只作事实卡范围对照，不用于作出诊疗结论。",
+    "placeholders": [
+      { "key": "drug_name", "type": "drug_name", "fact_card_field": "payload.drug_name" },
+      { "key": "mri_freq", "type": "mri_freq", "fact_card_field": "payload.mri_monitoring.frequency" },
+      { "key": "mmse_score", "type": "mmse_score", "fact_card_field": "payload.mmse_required" }
+    ],
+    "required_source_field": "payload.drug_name"
+  },
+  {
+    "step_id": "coverage",
+    "order": 3,
+    "dept_variant": "neurology",
+    "template_text": "费用与报销信息仅作资料核对：当前事实卡记录的医保状态是 {{cms_status}}，月费用估算为 {{monthly_cost}} 美元；实际结算请以当地医保经办与院内流程为准。",
+    "placeholders": [
+      { "key": "cms_status", "type": "cms_status", "fact_card_field": "cms_status" },
+      { "key": "monthly_cost", "type": "monthly_cost", "fact_card_field": "payload.monthly_cost_usd_estimate" }
+    ],
+    "required_source_field": "cms_status"
+  },
+  {
+    "step_id": "monitoring",
+    "order": 4,
+    "dept_variant": "neurology",
+    "template_text": "公开资料记录的 MRI 监测安排为 {{mri_freq}}；可以把这一信息和可供讨论的替代药物 {{alternative_drug}} 记在问题清单中，具体方案由医生现场解释。",
+    "placeholders": [
+      { "key": "mri_freq", "type": "mri_freq", "fact_card_field": "payload.mri_monitoring.frequency" },
+      { "key": "alternative_drug", "type": "alternative_drug", "fact_card_field": "payload.alternative_drug" }
+    ],
+    "required_source_field": "payload.mri_monitoring.frequency"
+  },
+  {
+    "step_id": "closing",
+    "order": 5,
+    "dept_variant": "neurology",
+    "template_text": "今天只整理 {{disclaimer}}；相关公开资料中的药物名称为 {{drug_name}}，请把待确认问题留给接诊医生逐项核对。",
+    "placeholders": [
+      { "key": "disclaimer", "type": "disclaimer", "fact_card_field": "payload.disclaimer" },
+      { "key": "drug_name", "type": "drug_name", "fact_card_field": "payload.drug_name" }
+    ],
+    "required_source_field": "payload.disclaimer"
+  },
+  {
+    "step_id": "opening",
+    "order": 1,
+    "dept_variant": "memory_clinic",
+    "template_text": "在记忆门诊，我们先一起核对 {{drug_name}} 的公开资料，再记录您最想了解的问题。资料提醒：{{disclaimer}}",
+    "placeholders": [
+      { "key": "drug_name", "type": "drug_name", "fact_card_field": "payload.drug_name" },
+      { "key": "disclaimer", "type": "disclaimer", "fact_card_field": "payload.disclaimer" }
+    ],
+    "required_source_field": "payload.drug_name"
+  },
+  {
+    "step_id": "mechanism",
+    "order": 2,
+    "dept_variant": "memory_clinic",
+    "template_text": "关于 {{drug_name}} 的资料范围，可以用通俗方式说明为：公开资料中记录的监测安排是 {{mri_freq}}。本次记录的 MMSE 分数是 {{mmse_score}}，这里只作事实卡范围对照，不替医生判定。",
+    "placeholders": [
+      { "key": "drug_name", "type": "drug_name", "fact_card_field": "payload.drug_name" },
+      { "key": "mri_freq", "type": "mri_freq", "fact_card_field": "payload.mri_monitoring.frequency" },
+      { "key": "mmse_score", "type": "mmse_score", "fact_card_field": "payload.mmse_required" }
+    ],
+    "required_source_field": "payload.drug_name"
+  },
+  {
+    "step_id": "coverage",
+    "order": 3,
+    "dept_variant": "memory_clinic",
+    "template_text": "关于费用，可先核对事实卡：医保状态为 {{cms_status}}，月费用估算为 {{monthly_cost}} 美元；实际报销请以当地经办规则和院内说明为准。",
+    "placeholders": [
+      { "key": "cms_status", "type": "cms_status", "fact_card_field": "cms_status" },
+      { "key": "monthly_cost", "type": "monthly_cost", "fact_card_field": "payload.monthly_cost_usd_estimate" }
+    ],
+    "required_source_field": "cms_status"
+  },
+  {
+    "step_id": "monitoring",
+    "order": 4,
+    "dept_variant": "memory_clinic",
+    "template_text": "请把监测安排 {{mri_freq}} 与可供医生比较的替代药物 {{alternative_drug}} 列入问题清单，现场再逐项确认。",
+    "placeholders": [
+      { "key": "mri_freq", "type": "mri_freq", "fact_card_field": "payload.mri_monitoring.frequency" },
+      { "key": "alternative_drug", "type": "alternative_drug", "fact_card_field": "payload.alternative_drug" }
+    ],
+    "required_source_field": "payload.mri_monitoring.frequency"
+  },
+  {
+    "step_id": "closing",
+    "order": 5,
+    "dept_variant": "memory_clinic",
+    "template_text": "本次只保留 {{disclaimer}}；公开资料中的药物名称为 {{drug_name}}，待确认问题请与医生逐项核对。",
+    "placeholders": [
+      { "key": "disclaimer", "type": "disclaimer", "fact_card_field": "payload.disclaimer" },
+      { "key": "drug_name", "type": "drug_name", "fact_card_field": "payload.drug_name" }
+    ],
+    "required_source_field": "payload.disclaimer"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "id": "early_ad",
+  "label": "早期认知障碍（医保、家属参与）",
+  "mmse_score": 22,
+  "family_decision": "shared",
+  "insurance_status": "covered_with_conditions",
+  "department": "memory_clinic",
+  "patient_name": "<EXAMPLE_PATIENT>",
+  "medical_record_number": "<EXAMPLE_RECORD_ID>"
+}
